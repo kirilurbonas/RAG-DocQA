@@ -6,7 +6,7 @@ import zipfile
 from typing import List, Dict, Optional
 from pathlib import Path
 from io import BytesIO
-import PyPDF2
+import pypdf
 import docx
 import markdown
 
@@ -64,7 +64,7 @@ class DocumentProcessor:
     def _extract_from_pdf(content: bytes) -> str:
         """Extract text from PDF file."""
         pdf_file = BytesIO(content)
-        pdf_reader = PyPDF2.PdfReader(pdf_file)
+        pdf_reader = pypdf.PdfReader(pdf_file)
         n_pages = len(pdf_reader.pages)
         if n_pages > MAX_PDF_PAGES:
             raise ValueError(
