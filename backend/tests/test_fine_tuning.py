@@ -97,12 +97,12 @@ def populate_db(db_session, test_user_data):
 class TestFineTuningService:
     """Test FineTuningService methods."""
 
-    def test_extract_training_data_llm(self, db_session, populate_db):
+    @pytest.mark.asyncio
+    async def test_extract_training_data_llm(self, db_session, populate_db):
         """Test extracting LLM training data from conversations and documents."""
         service = FineTuningService(db_session)
 
-        training_data = db_session.run_sync(
-            service.extract_training_data,
+        training_data = await service.extract_training_data(
             owner_id=populate_db["user1_id"],
             model_type="llm"
         )
