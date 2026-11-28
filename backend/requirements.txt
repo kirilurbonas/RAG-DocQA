@@ -25,7 +25,7 @@ sentence-transformers>=3.0.1
 huggingface-hub>=0.23.4
 
 # Document processing
-PyPDF2>=3.0.0
+pypdf>=6.4.0
 python-docx>=1.0.0
 markdown>=3.5.0
 
